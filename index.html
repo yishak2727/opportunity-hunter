@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Opportunity Hunter — by Yishak Gugsa</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <strong>Opportunity Hunter</strong> <span class="by">by</span> <strong>Yishak&nbsp;Gugsa</strong>
+      </div>
+      <div class="stats">
+        <span id="score">Score: 0</span>
+        <span id="timer">Time: 40s</span>
+      </div>
+      <div class="controls">
+        <button id="btnStart" class="btn">Start</button>
+        <button id="btnHelp" class="btn btn-ghost">How to Play</button>
+      </div>
+    </header>
+
+    <div class="panel">
+      <div class="rules">
+        <b>Win/Lose rule for ETW booth</b> — Staff can choose: highest score on the board wins; or beat a target score (e.g., 120).<br/>
+        <small>Tip: Avoid distractions, chase the gold! Difficulty ramps during play.</small>
+      </div>
+      <div id="playarea" class="playarea" aria-label="Play area" role="application"></div>
+      <div class="watermark">Designed by Yishak Gugsa</div>
+      <div id="overlay" class="overlay hidden" role="dialog" aria-labelledby="howto-title">
+        <div class="modal">
+          <h2 id="howto-title">How to Play</h2>
+          <ul>
+            <li>You have <b>40 seconds</b>.</li>
+            <li>Click <b>Opportunities</b> (💡 idea, 💰 money, 👥 customer) → <b>+10</b> points.</li>
+            <li>Do <b>not</b> click <b>Distractions</b> (❌, 💤, 📱) → <b>-5</b> points.</li>
+            <li>Items pop in & out quickly. The longer you play, the faster they spawn.</li>
+            <li>On mobile: just tap the icons.</li>
+          </ul>
+          <button id="btnCloseHelp" class="btn">Got it</button>
+        </div>
+      </div>
+
+      <div id="gameover" class="overlay hidden" role="dialog" aria-labelledby="over-title">
+        <div class="modal">
+          <h2 id="over-title">Time's Up!</h2>
+          <p id="finalScore">Your score: 0</p>
+          <p id="finalMsg"></p>
+          <div class="row">
+            <button id="btnRestart" class="btn">Play Again</button>
+            <button id="btnShare" class="btn btn-ghost">Copy Score</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast hidden"></div>
+    </div>
+
+    <footer class="footer">
+      Win: 20 ETB &nbsp;|&nbsp; Lose: 30 ETB • Keep it friendly and fun 😄
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
